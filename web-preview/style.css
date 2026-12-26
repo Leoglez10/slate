@@ -92,7 +92,7 @@ main {
 .view button.back { min-height: calc(84 * var(--dp)); font-size: calc(24 * var(--sp)); }
 
 .clock { text-align: center; }
-.clock .time { font-size: calc(72 * var(--sp)); font-weight: 700; line-height: 1; white-space: nowrap; }
+.clock .time { font-size: min(72 * var(--sp), 80 * var(--dp)); font-weight: 700; line-height: 1; white-space: nowrap; }
 .clock .date { font-size: calc(26 * var(--sp)); margin-top: calc(6 * var(--dp)); }
 .battery { display: flex; justify-content: center; align-items: center; gap: calc(6 * var(--dp)); font-size: calc(20 * var(--sp)); margin-top: calc(6 * var(--dp)); }
 .battery svg { width: calc(26 * var(--dp)); height: calc(26 * var(--dp)); }

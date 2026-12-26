@@ -1,3 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Slate</string>
+    <string name="app_name">Sencillo</string>
+
+    <string name="call">LLAMAR</string>
+    <string name="more_options">Más opciones</string>
+    <string name="settings_short">Ajustes</string>
+    <string name="back_home">Volver al inicio</string>
+    <string name="battery">Batería %1$d %%</string>
+    <string name="battery_charging">Batería %1$d %%, cargando</string>
+    <string name="battery_low">Batería %1$d %%. Conecte el cargador</string>
+
+    <string name="who_to_call">¿A quién quiere llamar?</string>
+    <string name="no_favorites">Todavía no hay contactos. Un familiar puede agregarlos.</string>
+    <string name="more_contacts">Ver más contactos</string>
+    <string name="dial_number">Marcar número</string>
+    <string name="recent_calls">Recientes</string>
+    <string name="confirm_call">¿Llamar a %1$s?</string>
+    <string name="confirm_yes">SÍ, LLAMAR</string>
+    <string name="confirm_no">NO, VOLVER</string>
+    <string name="call_failed">No se pudo abrir el teléfono</string>
+
+    <string name="dial_title">Marcar un número</string>
+    <string name="dial_empty">Ningún número escrito</string>
+    <string name="erase">Borrar</string>
+    <string name="dial_call">Llamar</string>
+
+    <string name="no_apps">No hay aplicaciones para mostrar.</string>
+    <string name="more_apps">Ver más</string>
+    <string name="family_settings">Ajustes para familiares</string>
+
+    <string name="pin_enter">Escriba el PIN</string>
+    <string name="pin_create">Cree un PIN de 4 números</string>
+    <string name="pin_repeat">Repita el PIN</string>
+    <string name="pin_wrong">PIN incorrecto</string>
+    <string name="pin_mismatch">Los números no coinciden. Empiece de nuevo.</string>
+    <string name="pin_progress">%1$d de 4 números escritos</string>
+    <string name="pin_forgot">Olvidé el PIN</string>
+    <string name="recover_title">Si olvidó el PIN</string>
+    <string name="recover_text">El teléfono sigue siendo suyo. Puede elegir otra aplicación de inicio, o entrar a la información de Sencillo, tocar «Almacenamiento» y borrar los datos. Al borrar los datos se pierden los contactos favoritos y se puede crear un PIN nuevo.</string>
+    <string name="app_info">Información de Sencillo</string>
+
+    <string name="setup">Para empezar</string>
+    <string name="setup_home">Usar Sencillo como inicio</string>
+    <string name="setup_calls">Permitir llamar con un toque</string>
+    <string name="setup_calls_hint">Sin este permiso, cada llamada se termina en la aplicación Teléfono.</string>
+    <string name="favorites">Contactos favoritos</string>
+    <string name="add_favorite">Agregar contacto</string>
+    <string name="edit">Editar</string>
+    <string name="edit_name">Editar a %1$s</string>
+    <string name="remove">Quitar</string>
+    <string name="remove_name">Quitar a %1$s</string>
+    <string name="remove_question">¿Quitar a %1$s de los favoritos?</string>
+    <string name="more_options_section">Pantalla «Más opciones»</string>
+    <string name="show_more_options">Mostrar «Más opciones»</string>
+    <string name="choose_apps">Elegir aplicaciones</string>
+    <string name="text_size">Tamaño de los textos</string>
+    <string name="text_normal">Normal</string>
+    <string name="text_large">Grande</string>
+    <string name="text_huge">Muy grande</string>
+    <string name="colors">Colores</string>
+    <string name="look_light">Claro</string>
+    <string name="look_dark">Oscuro</string>
+    <string name="look_contrast">Alto contraste</string>
+    <string name="usage">Uso</string>
+    <string name="confirm_calls">Preguntar antes de llamar</string>
+    <string name="haptics">Vibrar al tocar</string>
+    <string name="require_pin">Bloquear cambios con PIN</string>
+    <string name="change_pin">Cambiar el PIN</string>
+    <string name="phone">Teléfono</string>
+    <string name="android_settings">Ajustes de Android</string>
+    <string name="change_home">Cambiar la aplicación de inicio</string>
+    <string name="restore">Restaurar la configuración original</string>
+    <string name="restore_question">Se quitarán los contactos favoritos y todos los cambios. El PIN se conserva.</string>
+    <string name="restore_yes">Restaurar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+
+    <string name="new_favorite">Contacto nuevo</string>
+    <string name="edit_favorite">Editar contacto</string>
+    <string name="pick_contact">Elegir de la agenda</string>
+    <string name="pick_photo">Elegir fotografía</string>
+    <string name="remove_photo">Quitar fotografía</string>
+    <string name="photo_failed">No se pudo abrir la fotografía</string>
+    <string name="name">Nombre</string>
+    <string name="number">Número de teléfono</string>
+    <string name="number_invalid">Escriba un número válido</string>
+    <string name="save">Guardar</string>
+    <string name="back_settings">Volver a los ajustes</string>
 </resources>

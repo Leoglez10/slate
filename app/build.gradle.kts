@@ -11,7 +11,7 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.braniik.slate"
+    namespace = "io.github.leoglez10.sencillo"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -19,11 +19,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.braniik.slate"
+        applicationId = "io.github.leoglez10.sencillo"
         minSdk = 29
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.3.2"
+        versionCode = 1
+        versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -57,6 +57,9 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
     buildFeatures {
         compose = true
     }
@@ -72,11 +75,10 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation("androidx.compose.material:material-icons-core")
-    implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.datastore.preferences)
-    implementation("androidx.palette:palette-ktx:1.0.0")
     implementation("androidx.startup:startup-runtime:1.2.0")
     testImplementation(libs.junit)
+    testImplementation("org.json:json:20250517")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

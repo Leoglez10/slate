@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Slate"
+rootProject.name = "Sencillo Launcher"
 include(":app")

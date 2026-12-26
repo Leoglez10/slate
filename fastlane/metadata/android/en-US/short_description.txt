@@ -1,1 +1,0 @@
-Minimal customisable launcher. A blank slate where your apps go anywhere.
