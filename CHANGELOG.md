@@ -1,4 +1,18 @@
-# Slate Changelog
+# Changelog
+
+## Sencillo Launcher 0.1.0 (unreleased)
+
+First version of Sencillo Launcher, forked from Slate 1.3.2.
+
+- Home with time, date, battery and one large call button.
+- Favorites with photos, large keypad, recent calls and an optional question before calling.
+- "Más opciones" with only the authorized apps.
+- Family settings behind a PIN.
+- Interactive web demo in `web-preview/`.
+- Removed from Slate: freescreen, list mode, toolbar, wallpapers, icon packs and search.
+
+The entries below belong to Slate, the original project.
+
 
 ## 1.3.1 → 1.3.2
  

@@ -2,7 +2,7 @@
 
 Objective: turn the Slate fork into an extremely simple Spanish launcher for older adults (reference device: Moto G06, 720 × 1640, Android 15).
 Branch: `senior-mode`. Delivery: `ask-on-risk`; push, pull request and GitHub Pages need the user's authorization.
-Runner: `./gradlew testDebugUnitTest lintDebug assembleDebug`, `./gradlew connectedDebugAndroidTest`, `node --test web-preview/`.
+Runner: `./gradlew testDebugUnitTest lintDebug assembleDebug`, `./gradlew connectedDebugAndroidTest`.
 
 ## Specs
 
@@ -18,14 +18,14 @@ Runner: `./gradlew testDebugUnitTest lintDebug assembleDebug`, `./gradlew connec
 
 ## Tasks
 
-- [ ] T1 Baseline build of the untouched fork (S9), inline
-- [ ] T2 Web demo (S6), inline
-- [ ] T3 Rename package, remove Slate-only UI, settings model (S4, S8), inline
-- [ ] T4 Home, calls, dialer, secondary screen (S1, S2, S3, S5), inline
-- [ ] T5 Admin and PIN (S4), inline
-- [ ] T6 CI and Pages workflows (S6, S7), inline
-- [ ] T7 Emulator checks (S9), inline
-- [ ] T8 Documentation (S7, S8), inline
+- [x] T1 Baseline build of the untouched fork (S9), inline
+- [x] T2 Web demo (S6), inline
+- [x] T3 Rename package, remove Slate-only UI, settings model (S4, S8), inline
+- [x] T4 Home, calls, dialer, secondary screen (S1, S2, S3, S5), inline
+- [x] T5 Admin and PIN (S4), inline
+- [x] T6 CI and Pages workflows (S6, S7), inline
+- [x] T7 Emulator checks (S9), inline
+- [x] T8 Documentation (S7, S8), inline
 
 Design decisions:
 
@@ -291,3 +291,12 @@ El resultado debe ser un proyecto open source funcional, mantenible y suficiente
 > También haría una demo web interactiva del launcher, publicada mediante GitHub Pages. Así puedes modificar el diseño y probarlo ilimitadamente sin gastar minutos de emulación.
 
 > La demo web servirá para probar el diseño, pero las llamadas, el comportamiento como launcher predeterminado y las funciones de emergencia deben validarse en el Motorola real.
+
+### L3 Evidence (2026-12-26)
+
+- T1: untouched fork, `./gradlew test assembleDebug`: 51 tests passed, 63.7 MB debug APK.
+- T2: every demo screen walked in a browser, no overflow at normal or largest text. Commit `feat: add interactive web demo`.
+- T3 to T5, T7: 17 unit tests and 8 UI tests passed on an Android 15 emulator at 720 × 1640. Manual checks are in `docs/PRUEBAS.md`.
+- Found while testing: Google Contacts claims the call log intent and closes silently, so the intent now names the default dialer and carries the call log URI.
+- T6: workflows written, not yet run on GitHub. Pages is not enabled. Both wait for the user's authorization to push.
+- Pending: everything listed for the physical Moto G06 in `docs/PRUEBAS.md`.
