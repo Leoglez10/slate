@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.CallLog
+import android.telecom.TelecomManager
 import android.telephony.TelephonyManager
 
 /** Digits, the service keys and a leading plus. Anything after a pause is an extension and is dropped. */
@@ -35,9 +36,18 @@ private fun isEmergency(context: Context, number: String): Boolean = runCatching
     context.getSystemService(TelephonyManager::class.java).isEmergencyNumber(number)
 }.getOrDefault(true)
 
-fun openRecentCalls(context: Context): Boolean =
-    context.tryStart(Intent(Intent.ACTION_VIEW).setType(CallLog.Calls.CONTENT_TYPE)) ||
-        context.tryStart(Intent(Intent.ACTION_DIAL))
+/**
+ * Asks the phone's own dialer by name, because Google Contacts also claims the call log and then
+ * closes without showing anything. The dialer starts clean, or it could come back with an old
+ * number written.
+ */
+fun openRecentCalls(context: Context): Boolean {
+    val dialer = context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage
+    val log = Intent(Intent.ACTION_VIEW).setDataAndType(CallLog.Calls.CONTENT_URI, CallLog.Calls.CONTENT_TYPE)
+    return listOf(log, Intent(Intent.ACTION_CALL_BUTTON), Intent(Intent.ACTION_DIAL)).any {
+        context.tryStart(it.setPackage(dialer).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK))
+    }
+}
 
 fun Context.tryStart(intent: Intent): Boolean =
     runCatching { startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
