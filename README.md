@@ -33,7 +33,9 @@ Un inicio de Android para adultos mayores que nunca aprendieron a usar un teléf
 
 ## Probarlo sin instalar nada
 
-La carpeta [`web-preview/`](web-preview) contiene una demo interactiva. Es una simulación visual con contactos ficticios: no hace llamadas. Su PIN es `1234`.
+Abra la [demo interactiva](https://leoglez10.github.io/slate/). Es una simulación visual con contactos ficticios: no hace llamadas. Su PIN es `1234`.
+
+Para modificarla, edite [`web-preview/`](web-preview) y ábrala en su equipo:
 
 ```bash
 npx http-server web-preview

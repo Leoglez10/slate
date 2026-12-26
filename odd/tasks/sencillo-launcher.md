@@ -305,3 +305,4 @@ El resultado debe ser un proyecto open source funcional, mantenible y suficiente
 - Native review: due (`high_risk`) but not run. It stops at `managed_assets_outdated` and asks for `gentle-ai sync`, which rewrites the user's global configuration and needs their decision.
 - Known limit: more than 2 minutes in the contact or photo picker returns to Home and loses the unsaved favorite.
 - Risk: item 5 (CI and dependencies) and item 2 (PIN).
+- 2026-12-26: the user authorized pushing, merging into `master` and enabling Pages. CI passed on `master` and `senior-mode` and uploaded the APK artifact; the demo is live at https://leoglez10.github.io/slate/. This supersedes the T6 line above.
