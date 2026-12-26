@@ -200,13 +200,16 @@ fun EditFavoriteScreen(favorite: Favorite?, onSave: (Favorite) -> Unit, onDone: 
         val scope = rememberCoroutineScope()
         var draft by remember { mutableStateOf(favorite ?: Favorite(UUID.randomUUID().toString(), "", "")) }
         var photoFailed by remember { mutableStateOf(false) }
+        var copying by remember { mutableStateOf(false) }
 
         val pickContact = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             result.data?.data?.let(context::readPickedContact)?.let { (name, number) -> draft = draft.copy(name = name, number = number) }
         }
         val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) scope.launch {
+                copying = true
                 val photo = context.savePhoto(uri)
+                copying = false
                 photoFailed = photo == null
                 if (photo != null) draft = draft.copy(photo = photo)
             }
@@ -237,7 +240,7 @@ fun EditFavoriteScreen(favorite: Favorite?, onSave: (Favorite) -> Unit, onDone: 
                 supportingText = if (invalid) ({ Text(stringResource(R.string.number_invalid)) }) else null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
             )
-            if (draft.name.isNotBlank() && isCallable(draft.number)) {
+            if (!copying && draft.name.isNotBlank() && isCallable(draft.number)) {
                 BigButton(
                     stringResource(R.string.save), { onSave(draft.copy(name = draft.name.trim(), number = draft.number.trim())) },
                     Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.primary,

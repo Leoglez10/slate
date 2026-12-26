@@ -21,7 +21,7 @@ Un inicio de Android para adultos mayores que nunca aprendieron a usar un teléf
 - Hora, fecha y batería en grande, y un botón verde **LLAMAR** que ocupa la mayor parte de la pantalla.
 - Contactos favoritos con fotografía, un marcador de teclas grandes y las llamadas recientes.
 - **Más opciones**: solo las aplicaciones que la familia autorizó.
-- Un botón para volver al inicio en cada pantalla. No hace falta deslizar ni aprender gestos.
+- Un botón para volver al inicio en cada pantalla de Sencillo, sin deslizar. Para volver desde WhatsApp u otra aplicación se usa el botón de inicio de Android: conviene [activar los tres botones](docs/INSTALACION.md#4-usar-sencillo-como-inicio).
 - Un segundo toque involuntario no presiona la pantalla siguiente.
 
 **Para el familiar que lo configura** (con la autorización del dueño del teléfono)

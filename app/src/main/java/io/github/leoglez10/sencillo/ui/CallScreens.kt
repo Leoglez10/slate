@@ -1,5 +1,6 @@
 package io.github.leoglez10.sencillo.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -98,6 +100,7 @@ fun ConfirmScreen(target: Favorite, onYes: () -> Unit, onNo: () -> Unit) = Scree
 fun DialScreen(onCall: (String) -> Unit, onHome: () -> Unit) = Screen(stringResource(R.string.dial_title)) {
     var digits by remember { mutableStateOf("") }
     val empty = stringResource(R.string.dial_empty)
+    val context = LocalContext.current
     // Read digit by digit, TalkBack would otherwise announce one enormous number.
     Readout(digits, if (digits.isEmpty()) empty else digits.toList().joinToString(" "))
     Keypad(
@@ -105,7 +108,9 @@ fun DialScreen(onCall: (String) -> Unit, onHome: () -> Unit) = Screen(stringReso
         onDigit = { digits = (digits + it).take(MAX_DIGITS) },
         onErase = { digits = digits.dropLast(1) }
     ) {
-        KeyTile({ if (isCallable(digits)) onCall(digits) }, primary = true) {
+        KeyTile({
+            if (isCallable(digits)) onCall(digits) else Toast.makeText(context, R.string.number_invalid, Toast.LENGTH_LONG).show()
+        }, primary = true) {
             Icon(Icons.Default.Call, null, Modifier.size(36.dp))
             KeyLabel(stringResource(R.string.dial_call))
         }

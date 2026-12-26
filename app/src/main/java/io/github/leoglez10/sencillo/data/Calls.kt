@@ -15,7 +15,8 @@ fun cleanNumber(raw: String): String {
     return number.take(1) + number.drop(1).replace("+", "")
 }
 
-fun isCallable(raw: String): Boolean = cleanNumber(raw).count { it.isDigit() } >= 2
+/** Letters are refused: dropping them in silence would dial a different number. */
+fun isCallable(raw: String): Boolean = raw.none { it.isLetter() } && cleanNumber(raw).count { it.isDigit() } >= 2
 
 fun canCallDirectly(context: Context): Boolean =
     context.checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED

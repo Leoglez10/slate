@@ -300,3 +300,8 @@ El resultado debe ser un proyecto open source funcional, mantenible y suficiente
 - Found while testing: Google Contacts claims the call log intent and closes silently, so the intent now names the default dialer and carries the call log URI.
 - T6: workflows written, not yet run on GitHub. Pages is not enabled. Both wait for the user's authorization to push.
 - Pending: everything listed for the physical Moto G06 in `docs/PRUEBAS.md`.
+- Independent read-only verification found that a second tap right after "Ver más contactos" could press a contact on the next page. Reproduced with a failing UI test, then fixed. Also fixed: silent taps, numbers with letters, saving during a photo copy, a stale photo while paging, and the missing three-button navigation advice.
+- After the fixes: 17 unit tests, 9 UI tests, `lintDebug` and `assembleRelease` pass.
+- Native review: due (`high_risk`) but not run. It stops at `managed_assets_outdated` and asks for `gentle-ai sync`, which rewrites the user's global configuration and needs their decision.
+- Known limit: more than 2 minutes in the contact or photo picker returns to Home and loses the unsaved favorite.
+- Risk: item 5 (CI and dependencies) and item 2 (PIN).

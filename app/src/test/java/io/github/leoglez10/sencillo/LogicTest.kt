@@ -31,6 +31,7 @@ class LogicTest {
         assertFalse(isCallable("+"))
         assertFalse(isCallable("5"))
         assertFalse(isCallable("abc"))
+        assertFalse(isCallable("1-800-FLORES"))
     }
 
     @Test

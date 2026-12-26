@@ -4,13 +4,14 @@
 
 Emulador de Android 15 con la pantalla del Moto G06 (720 × 1640, 280 ppp, 4 GB de RAM), el 26 de diciembre de 2026.
 
-**Automáticas:** 17 pruebas unitarias y 8 de interfaz. Cubren la configuración guardada, el PIN, los números, la paginación, el alta de un favorito, el marcador, la recuperación sin PIN y el segundo toque involuntario.
+**Automáticas:** 17 pruebas unitarias y 9 de interfaz. Cubren la configuración guardada, el PIN, los números, la paginación, el alta de un favorito, el marcador, la recuperación sin PIN y el segundo toque involuntario.
 
 **Manuales:**
 
 | Prueba | Resultado |
 |---|---|
-| Seleccionar Sencillo como inicio | Correcto |
+| Seleccionar Sencillo como inicio con el botón de la aplicación | Correcto |
+| Restaurar la configuración original | Borra los favoritos y conserva el PIN |
 | Reiniciar: abre en Sencillo y conserva favoritos, fotografía y colores | Correcto |
 | Funcionar sin wifi ni datos | Correcto |
 | Elegir un contacto de la agenda sin permiso de contactos | Correcto |
@@ -34,7 +35,7 @@ Nada de esto se ha probado en un teléfono físico.
 - [ ] Marcar 911 y comprobar que el marcador muestra el número, **sin completar la llamada**.
 - [ ] Llamada de emergencia desde la pantalla de bloqueo.
 - [ ] «Recientes» con la aplicación Teléfono de Motorola.
-- [ ] WhatsApp, cámara y galería: que aparezcan y se abran.
+- [ ] WhatsApp, cámara y galería: que aparezcan y se abran. Volver con los tres botones.
 - [ ] Reinicio, un día de batería y uso normal con 4 GB de RAM.
 - [ ] Recorrido completo con TalkBack.
 - [ ] Vibración al tocar.

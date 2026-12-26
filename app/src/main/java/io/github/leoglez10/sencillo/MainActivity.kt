@@ -122,8 +122,12 @@ private fun Launcher(place: Place, go: (Place) -> Unit) {
         }
     }
 
+    fun warnUnless(opened: Boolean) {
+        if (!opened) Toast.makeText(context, R.string.call_failed, Toast.LENGTH_LONG).show()
+    }
+
     fun call(target: Favorite) {
-        if (!placeCall(context, target.number)) Toast.makeText(context, R.string.call_failed, Toast.LENGTH_LONG).show()
+        warnUnless(placeCall(context, target.number))
         go(Place.Home)
     }
 
@@ -152,7 +156,7 @@ private fun Launcher(place: Place, go: (Place) -> Unit) {
                         { if (settings.moreOptions) go(Place.Apps) else openSettings() }
                     )
                     Place.Call -> CallScreen(
-                        settings.favorites, ::askToCall, { go(Place.Dial) }, { openRecentCalls(context) }, home
+                        settings.favorites, ::askToCall, { go(Place.Dial) }, { warnUnless(openRecentCalls(context)) }, home
                     )
                     Place.Dial -> DialScreen({ askToCall(Favorite("", it, it)) }, home)
                     is Place.Confirm -> ConfirmScreen(place.target, { call(place.target) }, home)

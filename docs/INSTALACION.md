@@ -51,8 +51,13 @@ En el teléfono: **Más opciones → Ajustes para familiares → Usar Sencillo c
 
 También funciona desde Android, en **Ajustes → Aplicaciones → Aplicaciones predeterminadas → Aplicación de inicio**.
 
+Active también los tres botones de Android, en **Ajustes → Pantalla → Modo de navegación** o buscando «navegación» en los ajustes. Con los gestos, volver desde WhatsApp o la cámara exige deslizar desde el borde.
+
+Si oculta «Más opciones», el botón del inicio pasa a llamarse **Ajustes**.
+
 Antes de entregar el teléfono:
 
+- [ ] Abra WhatsApp y vuelva con el botón de inicio.
 - [ ] Haga una llamada a cada favorito.
 - [ ] Reciba una llamada con la pantalla encendida y otra con la pantalla apagada.
 - [ ] Reinicie el teléfono y compruebe que abre en Sencillo.
@@ -62,7 +67,7 @@ Antes de entregar el teléfono:
 
 Cualquiera de estas opciones sirve. Ninguna necesita el PIN.
 
-- En Sencillo: **Más opciones → Ajustes para familiares → Olvidé el PIN → Cambiar la aplicación de inicio**.
+- En Sencillo: **Más opciones → Ajustes para familiares → Olvidé el PIN → Cambiar la aplicación de inicio**. Si desactivó el PIN, **Cambiar la aplicación de inicio** está directamente en los ajustes.
 - En Android: **Ajustes → Aplicaciones → Aplicaciones predeterminadas → Aplicación de inicio**.
 - Con ADB, desinstalando Sencillo. Se pierden los favoritos y Android vuelve a su inicio original:
 

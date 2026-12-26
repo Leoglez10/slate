@@ -150,4 +150,19 @@ class LauncherFlowTest {
         rule.waitForIdle()
         rule.onNodeWithText("¿A quién quiere llamar?").assertIsDisplayed()
     }
+
+    @Test
+    fun aTremblingSecondTapDoesNotCallSomeoneFromTheNextPage() {
+        set(Settings(favorites = (1..9).map { Favorite("$it", "Persona $it", "555555010$it") }))
+        tap("LLAMAR")
+        val more = button("Ver más contactos").getUnclippedBoundsInRoot()
+        tap("Ver más contactos")
+        rule.onAllNodes(hasText("Persona", substring = true) and hasClickAction())[0].performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("¿A quién quiere llamar?").assertIsDisplayed()
+        repeat(4) {
+            assertEquals(more, button("Ver más contactos").getUnclippedBoundsInRoot())
+            tap("Ver más contactos")
+        }
+    }
 }

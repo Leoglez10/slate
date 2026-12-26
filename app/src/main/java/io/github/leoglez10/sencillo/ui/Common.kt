@@ -27,8 +27,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -167,8 +169,9 @@ fun HomeButton(onHome: () -> Unit) {
 @Composable
 fun Avatar(name: String, photo: String, size: Dp) {
     val context = LocalContext.current
-    val picture by produceState<ImageBitmap?>(null, photo) {
-        value = if (photo.isBlank()) null else context.loadPhoto(photo)
+    // Keyed, or the previous face would stay beside a new name while the photo loads.
+    val picture by key(photo) {
+        produceState<ImageBitmap?>(null) { value = if (photo.isBlank()) null else context.loadPhoto(photo) }
     }
     Box(
         Modifier.size(size).clip(CircleShape).background(MaterialTheme.colorScheme.primary)
@@ -213,8 +216,14 @@ fun <T> PagedCards(items: List<T>, moreLabel: String, modifier: Modifier = Modif
         val buttonHeight = maxOf(72.dp, with(density) { 27.sp.toDp() } + 20.dp)
         val size = pageSize(items.size, maxHeight.value.toInt(), cardHeight.value.toInt() + 1, 10, buttonHeight.value.toInt() + 1)
         val pages = items.chunked(size)
+        // A new page is a new screen for a trembling finger, and the button never moves from under it.
+        val shownAt = if (page == 0) LocalShownAt.current else remember(page) { SystemClock.uptimeMillis() }
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            pages.getOrNull(page % pages.size.coerceAtLeast(1))?.forEach { card(it, cardHeight) }
+            CompositionLocalProvider(LocalShownAt provides shownAt) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    pages.getOrNull(page % pages.size.coerceAtLeast(1))?.forEach { card(it, cardHeight) }
+                }
+            }
             if (pages.size > 1) {
                 BigButton(
                     moreLabel, { page++ }, Modifier.fillMaxWidth(),
