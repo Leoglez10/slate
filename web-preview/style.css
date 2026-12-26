@@ -1,0 +1,135 @@
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: Roboto, system-ui, sans-serif;
+  background: #e9ece6;
+  color: #111;
+  line-height: 1.5;
+}
+
+main {
+  min-height: 100svh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem 4rem;
+  padding: 1.5rem 1rem;
+}
+
+.about { flex: 0 1 24rem; display: grid; gap: 1rem; }
+.about h1 { font-size: 2.25rem; line-height: 1.1; }
+.about ul { padding-left: 1.25rem; }
+.about a { color: #14591f; }
+.credit { font-size: 0.9rem; }
+
+/* The screen keeps the Moto G06 shape, 720 x 1640. */
+.phone {
+  height: max(34rem, min(100svh - 3rem, 58rem));
+  aspect-ratio: 720 / 1640;
+  max-width: 100%;
+  padding: 0.6rem;
+  background: #1c1c1e;
+  border-radius: 2.4rem;
+  box-sizing: content-box;
+  box-shadow: 0 1rem 3rem #0004;
+}
+
+@media (max-width: 30rem) {
+  .phone { height: auto; width: calc(100% - 1.2rem); }
+}
+
+/* --dp matches one Android dp on a 411 dp wide phone, so sizes here carry over to Compose. */
+.screen {
+  container-type: size;
+  height: 100%;
+  border-radius: 1.8rem;
+  overflow: hidden;
+}
+
+.view {
+  --dp: calc(100cqi / 411);
+  --sp: calc(var(--dp) * var(--scale, 1));
+  --bg: #fff; --fg: #111; --card: #eef0ec; --line: #595959;
+  --go: #1b7a2f; --on-go: #fff; --bad: #a31515; --on-bad: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--dp));
+  padding: calc(36 * var(--dp)) calc(16 * var(--dp)) calc(28 * var(--dp));
+  background: var(--bg);
+  color: var(--fg);
+  font-size: calc(22 * var(--sp));
+  line-height: 1.2;
+}
+.view[data-theme="oscuro"] { --bg: #101010; --fg: #fff; --card: #2a2a2a; --line: #b0b0b0; --bad: #ffb4ab; --on-bad: #000; }
+.view[data-theme="contraste"] { --bg: #000; --fg: #ffeb3b; --card: #000; --line: #ffeb3b; --go: #00e676; --on-go: #000; --bad: #ff8a80; --on-bad: #000; }
+
+.view h2 { font-size: calc(30 * var(--sp)); text-align: center; outline: none; }
+.view h3 { font-size: calc(22 * var(--sp)); margin-top: calc(14 * var(--dp)); }
+.view svg { flex: none; fill: currentColor; width: calc(36 * var(--dp)); height: calc(36 * var(--dp)); }
+
+.view button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--card);
+  border: calc(2 * var(--dp)) solid var(--line);
+  border-radius: calc(20 * var(--dp));
+  min-height: calc(72 * var(--dp));
+  padding: calc(8 * var(--dp)) calc(14 * var(--dp));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--dp));
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.view button:focus-visible, .view input:focus-visible { outline: calc(4 * var(--dp)) solid #1a73e8; outline-offset: calc(2 * var(--dp)); }
+.view button:active { filter: brightness(0.85); }
+.view button.go { background: var(--go); color: var(--on-go); border-color: var(--go); }
+.view button.bad { background: var(--bad); color: var(--on-bad); border-color: var(--bad); }
+.view button.back { min-height: calc(84 * var(--dp)); font-size: calc(24 * var(--sp)); }
+
+.clock { text-align: center; }
+.clock .time { font-size: calc(72 * var(--sp)); font-weight: 700; line-height: 1; white-space: nowrap; }
+.clock .date { font-size: calc(26 * var(--sp)); margin-top: calc(6 * var(--dp)); }
+.battery { display: flex; justify-content: center; align-items: center; gap: calc(6 * var(--dp)); font-size: calc(20 * var(--sp)); margin-top: calc(6 * var(--dp)); }
+.battery svg { width: calc(26 * var(--dp)); height: calc(26 * var(--dp)); }
+
+.view button.call {
+  flex: 1;
+  flex-direction: column;
+  border-radius: calc(36 * var(--dp));
+  font-size: calc(66 * var(--dp));
+  font-weight: 800;
+}
+.view button.call svg { width: calc(170 * var(--dp)); height: calc(170 * var(--dp)); }
+.view button.quiet { background: transparent; min-height: calc(64 * var(--dp)); }
+
+.cards { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(10 * var(--dp)); }
+.view .cards button { min-height: calc(104 * var(--dp)); justify-content: flex-start; text-align: left; font-size: calc(28 * var(--sp)); }
+.cards .name { flex: 1; overflow-wrap: anywhere; }
+.view .avatar { width: calc(80 * var(--dp)); height: calc(80 * var(--dp)); border-radius: 50%; }
+.view .avatar.big { width: calc(200 * var(--dp)); height: calc(200 * var(--dp)); }
+.row { display: flex; gap: calc(10 * var(--dp)); }
+.row > * { flex: 1; min-width: 0; }
+.view .tall button { flex-direction: column; gap: calc(2 * var(--dp)); padding: calc(8 * var(--dp)) calc(4 * var(--dp)); font-size: calc(20 * var(--sp)); }
+
+.center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(16 * var(--dp)); text-align: center; }
+.stack { display: grid; gap: calc(12 * var(--dp)); }
+.view .stack button.go, .view .stack button.bad { min-height: calc(110 * var(--dp)); font-size: calc(30 * var(--sp)); }
+
+.number { min-height: calc(64 * var(--dp)); display: grid; place-items: center; text-align: center; font-size: calc(36 * var(--dp)); font-weight: 700; overflow-wrap: anywhere; }
+.keys { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--dp)); }
+.view .keys button { font-size: calc(40 * var(--dp)); min-height: 0; }
+.view .keys button.small { font-size: calc(22 * var(--dp)); flex-direction: column; gap: 0; }
+
+.scroll { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: calc(10 * var(--dp)); font-size: calc(19 * var(--dp)); }
+.scroll h3 { font-size: calc(20 * var(--dp)); }
+.view .scroll button { min-height: calc(56 * var(--dp)); font-size: calc(18 * var(--dp)); }
+.view .scroll button[aria-pressed="true"], .view .scroll button[aria-checked="true"] { background: var(--go); color: var(--on-go); border-color: var(--go); }
+.view .switch { justify-content: space-between; text-align: left; }
+.item { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--dp)); }
+.view input { font: inherit; width: 100%; padding: calc(12 * var(--dp)); border: calc(2 * var(--dp)) solid var(--line); border-radius: calc(12 * var(--dp)); background: var(--bg); color: var(--fg); }
+.error { color: var(--bad); font-weight: 700; }
