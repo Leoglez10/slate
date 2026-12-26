@@ -45,7 +45,7 @@ Para probar la aplicación real desde el navegador, consulte [Appetize](docs/INS
 
 ## Instalarlo
 
-Necesita Android 10 o posterior. La [guía de instalación](docs/INSTALACION.md) explica cómo obtener el APK, instalarlo con ADB, usarlo como inicio y volver al original.
+Necesita Android 10 o posterior. Desde el teléfono, [descargue el APK](https://github.com/Leoglez10/slate/releases/latest/download/sencillo-launcher.apk) y ábralo; no hace falta un cable. La [guía de instalación](docs/INSTALACION.md) explica cómo obtener el APK, instalarlo con ADB, usarlo como inicio y volver al original.
 
 Después de instalarlo:
 

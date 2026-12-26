@@ -1,6 +1,6 @@
 # Changelog
 
-## Sencillo Launcher 0.1.0 (unreleased)
+## Sencillo Launcher 0.1.0 (2026-12-26)
 
 First version of Sencillo Launcher, forked from Slate 1.3.2.
 

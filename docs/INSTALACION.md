@@ -1,10 +1,21 @@
 # Instalación
 
+## Lo más fácil: desde el teléfono, sin cable
+
+1. Abra [este enlace de descarga](https://github.com/Leoglez10/slate/releases/latest/download/sencillo-launcher.apk) en el teléfono.
+2. Abra el archivo descargado. Si Android lo pide, permita **instalar aplicaciones desconocidas** desde el navegador.
+3. Toque **Instalar**. Play Protect puede avisar que no conoce la aplicación, porque no viene de Play Store.
+4. Quite el permiso de instalar aplicaciones desconocidas y siga en [Usar Sencillo como inicio](#4-usar-sencillo-como-inicio).
+
+Las versiones nuevas se instalan encima, desde el mismo enlace, sin perder los favoritos.
+
+Los pasos 1 a 3 siguientes son para instalar con un cable o compilar su propia versión.
+
 ## 1. Obtener el APK
 
 **Para probar:** descargue `sencillo-launcher-debug` desde la última ejecución correcta de [GitHub Actions](https://github.com/Leoglez10/slate/actions/workflows/ci.yml) y descomprímalo. Hay que iniciar sesión en GitHub.
 
-**Para el uso diario:** compile una versión firmada con su propia clave. Pesa unos 3 MB en lugar de 32 MB y se puede actualizar sin perder los favoritos. Cada APK de GitHub Actions lleva una firma distinta, así que uno no puede actualizar a otro sin desinstalar.
+**Para el uso diario:** compile una versión firmada con su propia clave. Pesa unos 3 MB en lugar de 32 MB y se puede actualizar sin perder los favoritos. El APK del enlace de descarga ya viene firmado; solo necesita compilar si quiere usar su propia clave. Cada APK de GitHub Actions lleva una firma distinta, así que uno no puede actualizar a otro sin desinstalar.
 
 ```bash
 keytool -genkeypair -v -keystore sencillo.jks -alias sencillo -keyalg RSA -keysize 4096 -validity 10000

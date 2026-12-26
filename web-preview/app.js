@@ -20,6 +20,14 @@ const initial = () => ({
   secondary: true, scale: 1, theme: 'claro', confirm: true, haptics: true, locked: true,
 });
 
+// Stands in for the phone's own contacts, which the app opens with the system picker.
+const AGENDA = [
+  { name: 'Ana', number: '55 5555 0106', look: ['#d9a57a', '#2b2b2b', '#c2185b'] },
+  { name: 'Miguel', number: '55 5555 0107', look: ['#f2c9a5', '#4a2c17', '#1b7a2f'] },
+  { name: 'Rosa', number: '55 5555 0108', look: ['#c98f63', '#7a3b12', '#2f6fb3'] },
+  { name: 'Farmacia', number: '55 5555 0109', look: ['#eab98f', '#9a9a9a', '#f5f5f5'] },
+];
+
 let settings = initial();
 let view = { name: 'home', page: 0 };
 let unlocked = false;
@@ -123,6 +131,8 @@ const VIEWS = {
     <div class="scroll">
       <h3>Contactos favoritos</h3>
       ${settings.contacts.map((c, i) => `<div class="item"><span>${esc(c.name)}<br><small>${esc(c.number)}</small></span>${button('remove', 'Quitar', { value: i, attrs: `aria-label="Quitar a ${esc(c.name)}"` })}</div>`).join('')}
+      ${button('go', 'Elegir de la agenda', { value: 'agenda' })}
+      <p>O escríbalo a mano:</p>
       <form class="stack" id="add"><label>Nombre<input name="name" required maxlength="30" autocomplete="off"></label>
         <label>Número ficticio<input name="number" type="tel" required maxlength="20" autocomplete="off"></label>
         <button type="submit">Agregar contacto</button></form>
@@ -140,6 +150,11 @@ const VIEWS = {
       <h3>Teléfono</h3>
       ${button('restore', 'Restaurar la configuración original')}
     </div>${homeButton()}`],
+
+  agenda: () => ['Elegir de la agenda', `${title('Elegir de la agenda')}
+    <p>Contactos de ejemplo. En el teléfono real se abre su agenda.</p>
+    <div class="scroll">${AGENDA.map((c, i) => `<button type="button" data-act="pick" data-value="${i}">${avatar(c)}<span class="name">${esc(c.name)}</span></button>`).join('')}</div>
+    ${button('go', 'Volver a los ajustes', { value: 'admin' })}`],
 };
 
 const screen = document.getElementById('screen');
@@ -186,6 +201,10 @@ const ACTIONS = {
   'app-toggle'(i) { settings.apps[i].on = !settings.apps[i].on; render(); },
   'set-scale'(v) { settings.scale = Number(v); render(); },
   'set-theme'(v) { settings.theme = v; render(); },
+  pick(i) {
+    if (!settings.contacts.some((c) => c.number === AGENDA[i].number)) settings.contacts.push(AGENDA[i]);
+    go('admin');
+  },
   remove(i) { settings.contacts.splice(i, 1); render(); },
   restore() { if (confirm('¿Borrar los cambios y volver a la configuración original?')) { settings = initial(); render(); } },
 };
