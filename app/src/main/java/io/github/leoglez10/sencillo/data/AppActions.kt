@@ -25,7 +25,3 @@ fun launchApp(context: Context, packageName: String, userSerial: Long) {
     runCatching { r.launcherApps.startMainActivity(r.component, r.user, null, null) }
 }
 
-fun openAppInfo(context: Context, packageName: String, userSerial: Long) {
-    val r = resolve(context, packageName, userSerial) ?: return
-    runCatching { r.launcherApps.startAppDetailsActivity(r.component, r.user, null, null) }
-}
